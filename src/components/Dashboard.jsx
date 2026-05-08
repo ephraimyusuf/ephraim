@@ -1,11 +1,13 @@
 import ThreatSummary from "./ThreatSummary";
 import ThreatMap from "./ThreatMap";
 import AlertsPanel from "./AlertsPanel";
+import AttackAnalytics from "./components/AttackAnalytics";
+import TimelineReplay from "./TimelineReplay";
 
-export default function Dashboard() {
+export default function Dashboard({ logs = [] }) {
   return (
     <div className="p-6">
-      
+
       {/* HEADER */}
       <div className="flex items-center justify-between mb-8">
         <div>
@@ -28,12 +30,22 @@ export default function Dashboard() {
       {/* SUMMARY */}
       <ThreatSummary />
 
+      {/* TIMELINE REPLAY */}
+      <div className="mt-6">
+        <TimelineReplay logs={logs} />
+      </div>
+
       {/* MAIN GRID */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mt-6">
-        
+
         {/* MAP */}
         <div className="lg:col-span-2">
           <ThreatMap />
+        </div>
+
+        {/* ANALYTICS */}
+        <div className="mt-6">
+          <AttackAnalytics logs={logs} />
         </div>
 
         {/* ALERTS */}
